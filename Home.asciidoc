@@ -6,7 +6,7 @@ Honestly, I don't know if it's a good idea. The thing is using `.ext` to indicat
 
 If any, by change, this could make up to Eclipse Foundation one day (year?) and people already use it, then there will be no need for repackaging, and users could seamlessly transition from "seij" artifacts to something wider.
 
-Apart from code modules, samples, for example, are branded (`net.seij`) as they don't need to be part of a reference implementation.
+Apart from core modules, `samples` for example, are branded (`net.seij`) as they don't need to be part of a reference implementation.
 
 So, don't know if those are right choices, feel free to discuss it.
 
