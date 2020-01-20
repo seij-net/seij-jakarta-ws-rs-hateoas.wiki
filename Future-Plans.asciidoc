@@ -1,0 +1,27 @@
+= Support typesafe resource calls to provision links
+
+The goal is to be able to create links in typesafe manner. 
+
+[source, java]
+----
+// last parameter indicating that data shall not be provisionned, we just get operation meta data
+Links.builder("operationName", bindOperation(MyResource.class (resource)=>resource.getById(id)), false)
+----
+
+and for embeddable links
+
+[source, java]
+----
+// true making the call efficient and returning directly the result 
+Links.builder("operationName", bindOperation(MyResource.class (resource)=>resource.getById(id)), true)
+----
+
+To be able to do that, we need the bindOperation(class,resolver,embedded) to be able to catch the method call. 
+This is only possible using :
+
+* an AOP library in Java 8, since Java 8 can not get the method name, meaning CGLIB with MethodInterceptor or ByteBuddy
+* maybe Java 11 MethodHandles::lookup could help (not investigated yet) but we need to stay compatible with Java8
+
+One solution is to have bindOperation as a static method that lookups a service extension (via Java standard services), and if an implementation is found, use it (or else throw an exception saying no implementation is available).
+This will allow us to write implementations of that depending on the platform we are running on (Spring or JakartaEE) without bringing to much dependencies with us.
+
