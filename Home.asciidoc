@@ -9,4 +9,4 @@ This can be seen in Jersey Response handle, here we find a `if (object instanceo
 
 As a consequence, serializers can't detect the `GenericEntityWithLinks` type and can not handle it properly.
 
-Because of that, we needed to duplicated `GenericEntity` code to make this work.
+Because of that, we needed to duplicate `GenericEntity` code to make this work.
