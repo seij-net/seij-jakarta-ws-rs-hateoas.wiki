@@ -25,3 +25,13 @@ This is only possible using :
 One solution is to have bindOperation as a static method that lookups a service extension (via Java standard services), and if an implementation is found, use it (or else throw an exception saying no implementation is available).
 This will allow us to write implementations of that depending on the platform we are running on (Spring or JakartaEE) without bringing to much dependencies with us.
 
+= Support OpenAPI extensions
+
+We can write Microprofile OpenAPI extension to populate OpenAPI accordingly. This will allow us to unwrap GenericEntityWithLinks somehow and populate the documentation with precise schemas after its first pass.
+
+= MetaModel
+
+Those previous goals indicate that annotation-based behaviour of Jax-RS (as well as Spring Controllers) are defintely a wrong way of doing this, because the Java language has not enough support for Meta tooling. 
+Maybe a class based approach (defining an Resource and Operation as meta, then focusing on providing in second time) should be simpler for everybody. It will also be narrower to OpenAPI specification which defines clearly what an operation is. This separates topology concerns with data providing.
+
+
