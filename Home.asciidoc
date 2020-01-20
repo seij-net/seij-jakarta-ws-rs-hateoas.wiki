@@ -1,1 +1,5 @@
-* link:Implementation-Notes[Implementation notes]
+= Welcome
+
+Quick summary
+
+* link:Implementation-Notes[Implementation notes] : implementation details, why it's made like that, open to general discussions
