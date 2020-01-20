@@ -1,1 +1,1 @@
-Implementation-Notes[Implementation notes]
+* link:Implementation-Notes[Implementation notes]
