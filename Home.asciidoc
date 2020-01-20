@@ -3,7 +3,7 @@
 === Nullable / NotNull
 
 To avoid dependencies on other projects and because Nullability in Java is still not normalized, `@NotNull` and `@Nullable` annotations had been created directly in this project. This shall move somewhere else. 
-Contribution on discussing this is welcome (as well as a normalization at least :) )
+Contribution on discussing this is welcome (as well as a normalization in Java or JakartaEE)
 
 === GenericEntityWithLinks not extending GenericEntity
 
