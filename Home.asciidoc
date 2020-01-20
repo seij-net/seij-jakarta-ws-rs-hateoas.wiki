@@ -1,5 +1,7 @@
 == Implementation notes
 
+Here, let's discuss some choices made. Good ones or not? you're invited to discuss them.
+
 === Package jakarta.rs.ws.ext.hateoas
 
 Honestly, I don't know if it's a good idea. The thing is using `.ext` to indicate it is an extension, to avoid clashes with something else. I didn't want to include our company name in packages, as it is intended to be of public large use (everybody hopes).
