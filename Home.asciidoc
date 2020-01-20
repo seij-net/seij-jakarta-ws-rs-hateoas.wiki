@@ -1,1 +1,12 @@
-Welcome to the seij-jakarta-ws-rs-hateoas wiki!
+== Implementation notes
+
+=== GenericEntityWithLinks not extending GenericEntity
+
+`GenericEntityWithLinks` should extend JaxRs `GenericEntity`. Because some JaxRs implementations (Jersey) unwraps
+the entity and discards it before going through serialization, we can't. 
+
+This can be seen in Jersey Response handle, here we find a `if (object instanceof GenericEntity) { this.entity = ((GenericEntity)object).getEntity() }`
+
+As a consequence, serializers can't detect the `GenericEntityWithLinks` type and can not handle it properly.
+
+Because of that, we needed to duplicated `GenericEntity` code to make this work.
